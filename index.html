@@ -1,0 +1,465 @@
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#1a1710;
+  --paper:#f5f0e8;
+  --paper2:#ede8db;
+  --faded:#b8ad96;
+  --accent:#c17f3e;
+  --accent2:#4a6741;
+  --mono:'Space Mono',monospace;
+  --serif:'Playfair Display',serif;
+}
+
+body,html{background:var(--paper)}
+
+.page{
+  background:var(--paper);
+  color:var(--ink);
+  max-width:680px;
+  margin:0 auto;
+  position:relative;
+}
+
+.cover{
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:3rem 3.5rem;
+  border-bottom:1px solid var(--faded);
+}
+
+.cover-stamp{
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--faded);
+  border:1px solid var(--faded);
+  display:inline-block;
+  padding:0.3rem 0.7rem;
+  transform:rotate(-1.5deg);
+}
+
+.cover-title{
+  font-family:var(--serif);
+  font-size:clamp(4rem,12vw,7.5rem);
+  line-height:0.9;
+  letter-spacing:-0.03em;
+}
+
+.cover-title .line2{
+  padding-left:2.5rem;
+  font-style:italic;
+  color:var(--accent);
+}
+
+.cover-subtitle{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--faded);
+  letter-spacing:0.1em;
+  max-width:28ch;
+  line-height:1.9;
+}
+
+.cover-coords{
+  font-family:var(--mono);
+  font-size:9px;
+  color:var(--faded);
+  letter-spacing:0.08em;
+  text-align:right;
+}
+
+.rule{height:1px;background:var(--faded);opacity:0.4;margin:0}
+
+.spread{
+  padding:3.5rem;
+  border-bottom:1px solid var(--paper2);
+}
+
+.spread-label{
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--faded);
+  margin-bottom:2.5rem;
+}
+
+.spread-big{
+  font-family:var(--serif);
+  font-size:clamp(1.5rem,4vw,2.4rem);
+  line-height:1.3;
+  color:var(--ink);
+  margin-bottom:2rem;
+}
+
+.spread-big em{font-style:italic;color:var(--accent)}
+
+.spread-small{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--faded);
+  line-height:2;
+  max-width:50ch;
+}
+
+.silence{
+  padding:4rem 3.5rem;
+  background:var(--ink);
+  color:var(--paper);
+  border-top:1px solid #2a2820;
+  border-bottom:1px solid #2a2820;
+}
+
+.silence-label{
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:#5a5548;
+  margin-bottom:3rem;
+}
+
+.silence-big{
+  font-family:var(--serif);
+  font-size:clamp(2rem,5vw,3.5rem);
+  line-height:1.15;
+  font-style:italic;
+  color:#e8e0cc;
+  margin-bottom:2rem;
+}
+
+.silence-note{
+  font-family:var(--mono);
+  font-size:10px;
+  color:#5a5548;
+  line-height:2;
+  max-width:45ch;
+  border-left:1px solid #2a2820;
+  padding-left:1.5rem;
+}
+
+.objects{
+  padding:3.5rem;
+  border-bottom:1px solid var(--paper2);
+}
+
+.objects-label{
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--faded);
+  margin-bottom:3rem;
+}
+
+.objects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+}
+
+.obj{padding:1.8rem 0;border-bottom:0.5px solid var(--paper2)}
+.obj:nth-child(odd){padding-right:2rem;border-right:0.5px solid var(--paper2)}
+.obj:nth-child(even){padding-left:2rem}
+.obj:nth-last-child(-n+2){border-bottom:none}
+
+.obj-name{font-family:var(--serif);font-size:1.15rem;color:var(--ink);margin-bottom:0.4rem}
+.obj-desc{font-family:var(--mono);font-size:9px;color:var(--faded);line-height:1.8}
+.obj-tag{display:inline-block;font-family:var(--mono);font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-top:0.6rem;border-bottom:1px solid var(--accent);padding-bottom:1px}
+
+.tension{
+  padding:3.5rem;
+  background:var(--paper2);
+  border-top:1px solid #d8d0bc;
+  border-bottom:1px solid #d8d0bc;
+}
+
+.tension-label{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--faded);margin-bottom:2.5rem}
+
+.tension-row{display:flex;align-items:baseline;gap:1rem;padding:1rem 0;border-bottom:0.5px solid #ccc4b0}
+.tension-row:last-child{border-bottom:none}
+.tension-a{font-family:var(--serif);font-size:1.1rem;color:var(--ink);flex:1}
+.tension-vs{font-family:var(--mono);font-size:9px;color:var(--faded);letter-spacing:0.1em;flex-shrink:0}
+.tension-b{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--accent);flex:1;text-align:right}
+
+.conviction{
+  padding:4.5rem 3.5rem;
+  border-bottom:1px solid var(--paper2);
+  position:relative;
+}
+
+.conviction::before{
+  content:'"';
+  font-family:var(--serif);
+  font-size:12rem;
+  color:var(--paper2);
+  position:absolute;
+  top:-2rem;
+  left:2.5rem;
+  line-height:1;
+  pointer-events:none;
+}
+
+.conviction-text{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.35;color:var(--ink);position:relative;z-index:1;max-width:24ch}
+.conviction-text em{font-style:italic;color:var(--accent2)}
+.conviction-attr{font-family:var(--mono);font-size:9px;color:var(--faded);margin-top:2rem;letter-spacing:0.1em}
+
+.worlds{padding:3.5rem;border-bottom:1px solid var(--paper2)}
+.worlds-label{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--faded);margin-bottom:2.5rem}
+
+.world-item{display:flex;gap:2rem;padding:1.5rem 0;border-bottom:0.5px solid var(--paper2);align-items:flex-start}
+.world-item:last-child{border-bottom:none}
+.world-num{font-family:var(--mono);font-size:9px;color:var(--faded);letter-spacing:0.1em;padding-top:0.3rem;flex-shrink:0;width:2.5rem}
+.world-name{font-family:var(--serif);font-size:1.05rem;color:var(--ink);margin-bottom:0.3rem}
+.world-desc{font-family:var(--mono);font-size:9px;color:var(--faded);line-height:1.9}
+
+/* LANGUAGES */
+.langs{padding:3.5rem;border-bottom:1px solid var(--paper2)}
+.langs-label{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--faded);margin-bottom:2.5rem}
+
+.lang-item{display:flex;justify-content:space-between;align-items:baseline;padding:0.9rem 0;border-bottom:0.5px solid var(--paper2)}
+.lang-item:last-child{border-bottom:none}
+.lang-name{font-family:var(--serif);font-size:1rem;color:var(--ink)}
+.lang-level{font-family:var(--mono);font-size:9px;color:var(--faded);letter-spacing:0.08em}
+.lang-level.native{color:var(--accent)}
+.lang-level.meme{color:var(--accent2);font-style:italic}
+
+.trail{padding:3.5rem;border-bottom:1px solid var(--paper2)}
+.trail-label{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--faded);margin-bottom:2.5rem}
+
+.trail-item{display:grid;grid-template-columns:3rem 1fr auto;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:0.5px solid var(--paper2)}
+.trail-item:last-child{border-bottom:none}
+.trail-year{font-family:var(--mono);font-size:9px;color:var(--faded);letter-spacing:0.05em}
+.trail-name{font-family:var(--serif);font-size:1rem;color:var(--ink)}
+.trail-status{font-family:var(--mono);font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent2)}
+.trail-status.bored{color:var(--faded);text-decoration:line-through}
+
+.colophon{padding:2.5rem 3.5rem;display:flex;justify-content:space-between;align-items:flex-end}
+.col-left{font-family:var(--mono);font-size:9px;color:var(--faded);line-height:2}
+.col-right{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--accent);text-align:right}
+</style>
+
+<div class="page">
+
+<section class="cover">
+  <div class="cover-stamp">A portrait &nbsp;/&nbsp; not a portfolio</div>
+  <div>
+    <div class="cover-title">
+      <div>Hari</div>
+      <div class="line2">prasad</div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <p class="cover-subtitle">Design engineer.<br>Solo builder by default.<br>New Delhi, India.</p>
+    <div class="cover-coords">28.61°N<br>77.20°E</div>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="spread-label">001 &mdash; Origin</div>
+  <p class="spread-big">Design came first. Then the frustration of <em>waiting</em> on someone else to make it real. So he learned to build it himself.</p>
+  <p class="spread-small">Not because he wanted to be an engineer.<br>Because the idea couldn't wait.</p>
+</section>
+
+<section class="silence">
+  <div class="silence-label">002 &mdash; The gap before the work</div>
+  <p class="silence-big">He sits with the idea first.<br>In his head.<br>Before any tool.</p>
+  <p class="silence-note">Most people open Figma immediately. He doesn't. The thinking happens in the silence before the doing. That gap is where the work actually begins — invisible to everyone, including himself sometimes.</p>
+</section>
+
+<section class="objects">
+  <div class="objects-label">003 &mdash; Things he has made</div>
+  <div class="objects-grid">
+    <div class="obj">
+      <div class="obj-name">sSite</div>
+      <p class="obj-desc">Wedding website generator. Fully live in under two minutes. Wildcard domains.</p>
+      <span class="obj-tag">Shipped</span>
+    </div>
+    <div class="obj">
+      <div class="obj-name">Hari Sans</div>
+      <p class="obj-desc">A typeface designed by hand, then a tool built to let others do the same.</p>
+      <span class="obj-tag">Shipped</span>
+    </div>
+    <div class="obj">
+      <div class="obj-name">Context Engine</div>
+      <p class="obj-desc">AI-native file metadata. Files that tell models what matters inside them.</p>
+      <span class="obj-tag">In progress</span>
+    </div>
+    <div class="obj">
+      <div class="obj-name">AIDOC</div>
+      <p class="obj-desc">Machine-parseable action graph for AI agents navigating websites.</p>
+      <span class="obj-tag">Proposing</span>
+    </div>
+    <div class="obj">
+      <div class="obj-name">hariprasd.me</div>
+      <p class="obj-desc">Portfolio and interaction lab. Built to be felt, not just read.</p>
+      <span class="obj-tag">Always live</span>
+    </div>
+    <div class="obj">
+      <div class="obj-name">Raga Platform</div>
+      <p class="obj-desc">Carnatic music knowledge graph. Three products, one canonical data layer.</p>
+      <span class="obj-tag">Concept</span>
+    </div>
+  </div>
+</section>
+
+<section class="tension">
+  <div class="tension-label">004 &mdash; The contradictions that make sense</div>
+  <div class="tension-row">
+    <span class="tension-a">Ancient ragas</span>
+    <span class="tension-vs">and</span>
+    <span class="tension-b">Framer Motion</span>
+  </div>
+  <div class="tension-row">
+    <span class="tension-a">Silence before the tool</span>
+    <span class="tension-vs">and</span>
+    <span class="tension-b">Ships fast</span>
+  </div>
+  <div class="tension-row">
+    <span class="tension-a">Pixel craft</span>
+    <span class="tension-vs">and</span>
+    <span class="tension-b">Mountain trails</span>
+  </div>
+  <div class="tension-row">
+    <span class="tension-a">Tamil roots</span>
+    <span class="tension-vs">and</span>
+    <span class="tension-b">Learns German for the memes</span>
+  </div>
+  <div class="tension-row">
+    <span class="tension-a">Builds AI tools daily</span>
+    <span class="tension-vs">and</span>
+    <span class="tension-b">Questions AI's cost</span>
+  </div>
+</section>
+
+<section class="conviction">
+  <p class="conviction-text">Humanity will find a <em>less exploitative</em> path to build and use AI. He intends to be a small part of that.</p>
+  <p class="conviction-attr">— not a career goal. a quiet conviction.</p>
+</section>
+
+<section class="langs">
+  <div class="langs-label">005 &mdash; Languages</div>
+  <div class="lang-item">
+    <span class="lang-name">Tamil</span>
+    <span class="lang-level native">Native</span>
+  </div>
+  <div class="lang-item">
+    <span class="lang-name">Malayalam</span>
+    <span class="lang-level native">Fluent</span>
+  </div>
+  <div class="lang-item">
+    <span class="lang-name">English</span>
+    <span class="lang-level native">Fluent</span>
+  </div>
+  <div class="lang-item">
+    <span class="lang-name">Hindi</span>
+    <span class="lang-level">Conversational</span>
+  </div>
+  <div class="lang-item">
+    <span class="lang-name">German</span>
+    <span class="lang-level meme">enough to get the meme</span>
+  </div>
+  <div class="lang-item">
+    <span class="lang-name">Spanish</span>
+    <span class="lang-level meme">enough to get the meme</span>
+  </div>
+  <div class="lang-item">
+    <span class="lang-name">Russian</span>
+    <span class="lang-level meme">enough to get the meme</span>
+  </div>
+</section>
+
+<section class="worlds">
+  <div class="worlds-label">006 &mdash; The worlds he carries</div>
+  <div class="world-item">
+    <span class="world-num">I</span>
+    <div>
+      <div class="world-name">South India</div>
+      <p class="world-desc">Tamil native. Carnatic music in the bones. Structure and improvisation learned young, long before design school.</p>
+    </div>
+  </div>
+  <div class="world-item">
+    <span class="world-num">II</span>
+    <div>
+      <div class="world-name">Delhi</div>
+      <p class="world-desc">Where the work happened. Enterprise SaaS, complex automations, systems that power hundreds of companies. The unglamorous craft behind the portfolio.</p>
+    </div>
+  </div>
+  <div class="world-item">
+    <span class="world-num">III</span>
+    <div>
+      <div class="world-name">The outdoors</div>
+      <p class="world-desc">Camera. Trails. Sketchbook. The creative work that happens when there's no screen in sight.</p>
+    </div>
+  </div>
+  <div class="world-item">
+    <span class="world-num">IV</span>
+    <div>
+      <div class="world-name">Somewhere next</div>
+      <p class="world-desc">He gets bored once something stops being hard. The next city hasn't been chosen yet. But it will be.</p>
+    </div>
+  </div>
+</section>
+
+<section class="trail">
+  <div class="trail-label">007 &mdash; A trail of abandoned comfort zones</div>
+  <div class="trail-item">
+    <span class="trail-year">2019</span>
+    <span class="trail-name">Learned design</span>
+    <span class="trail-status">mastered</span>
+  </div>
+  <div class="trail-item">
+    <span class="trail-year">2021</span>
+    <span class="trail-name">Picked up React — ideas couldn't wait</span>
+    <span class="trail-status">mastered</span>
+  </div>
+  <div class="trail-item">
+    <span class="trail-year">2023</span>
+    <span class="trail-name">Shipped first product solo</span>
+    <span class="trail-status">shipped</span>
+  </div>
+  <div class="trail-item">
+    <span class="trail-year">2024</span>
+    <span class="trail-name">Designed a typeface. Built a tool for it.</span>
+    <span class="trail-status">shipped</span>
+  </div>
+  <div class="trail-item">
+    <span class="trail-year">2025</span>
+    <span class="trail-name">Proposing open standards for AI navigation</span>
+    <span class="trail-status">ongoing</span>
+  </div>
+  <div class="trail-item">
+    <span class="trail-year">2025</span>
+    <span class="trail-name">Enterprise iPaaS design</span>
+    <span class="trail-status bored">getting comfortable</span>
+  </div>
+  <div class="trail-item">
+    <span class="trail-year">next</span>
+    <span class="trail-name">The next hard thing</span>
+    <span class="trail-status">unknown</span>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<div class="colophon">
+  <div class="col-left">
+    hariprasd.me<br>
+    hariprasadesign@gmail.com<br>
+    New Delhi, India
+  </div>
+  <div class="col-right">
+    "Ships it.<br>Sees what happens."
+  </div>
+</div>
+
+</div>
